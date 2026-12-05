@@ -1,4 +1,4 @@
--- sugaries  â™¡  da hood edition
+-- sugaries  ♡  da hood edition
 -- light pink + brown  |  silent aim, cam lock, fog, realistic lighting
 if _G.SugariesLoaded then pcall(_G.SugariesLoaded) end
 
@@ -30,7 +30,7 @@ local mouse = lp:GetMouse()
 local Conns, Cleanups = {}, {}
 local unloaded = false
 local function track(c) Conns[#Conns + 1] = c return c end
-local function vnote(m) pcall(function() game:GetService("StarterGui"):SetCore("SendNotification", {Title = "sugaries â™¡", Text = tostring(m), Duration = 3}) end) end
+local function vnote(m) pcall(function() game:GetService("StarterGui"):SetCore("SendNotification", {Title = "sugaries ♡", Text = tostring(m), Duration = 3}) end) end
 
 -- image embed (writes the mascot png from base64 and loads it as an asset)
 local ContentProvider2 = game:GetService("ContentProvider")
@@ -108,7 +108,7 @@ do
 	uig.Rotation = 120
 	uig.Parent = dim
 	local card2 = Instance.new("Frame")
-	card2.Size = UDim2.new(0, 260, 0, 230)
+	card2.Size = UDim2.new(0, 200, 0, 180)
 	card2.AnchorPoint = Vector2.new(0.5, 0.5)
 	card2.Position = UDim2.new(0.5, 0, 0.5, 0)
 	card2.BackgroundColor3 = TH.card
@@ -118,7 +118,7 @@ do
 	do local u = Instance.new("UICorner") u.CornerRadius = UDim.new(0, 18) u.Parent = card2 end
 	do local s = Instance.new("UIStroke") s.Color = TH.pinkHot s.Thickness = 2 s.Parent = card2 end
 	local bun = Instance.new("ImageLabel")
-	bun.Size = UDim2.new(0, 150, 0, 138)
+	bun.Size = UDim2.new(0, 110, 0, 100)
 	bun.AnchorPoint = Vector2.new(0.5, 0)
 	bun.Position = UDim2.new(0.5, 0, 0, 16)
 	bun.BackgroundTransparency = 1
@@ -128,12 +128,12 @@ do
 	-- if no image loads, show a big heart so the splash is never blank
 	local heartFallback = Instance.new("TextLabel")
 	heartFallback.BackgroundTransparency = 1
-	heartFallback.Size = UDim2.new(0, 150, 0, 138)
+	heartFallback.Size = UDim2.new(0, 110, 0, 100)
 	heartFallback.AnchorPoint = Vector2.new(0.5, 0)
 	heartFallback.Position = UDim2.new(0.5, 0, 0, 16)
 	heartFallback.Font = Enum.Font.GothamBold
-	heartFallback.Text = "â™¡"
-	heartFallback.TextSize = 90
+	heartFallback.Text = "♡"
+	heartFallback.TextSize = 70
 	heartFallback.TextColor3 = TH.pinkHot
 	heartFallback.Visible = false
 	heartFallback.Parent = card2
@@ -146,8 +146,8 @@ do
 	splashMsg.Size = UDim2.new(1, -20, 0, 26)
 	splashMsg.Position = UDim2.new(0, 10, 1, -58)
 	splashMsg.Font = Enum.Font.GothamBold
-	splashMsg.Text = "starting sugaries â™¡"
-	splashMsg.TextSize = 18
+	splashMsg.Text = "starting sugaries ♡"
+	splashMsg.TextSize = 15
 	splashMsg.TextColor3 = TH.brownD
 	splashMsg.Parent = card2
 	local dots = Instance.new("TextLabel")
@@ -156,7 +156,7 @@ do
 	dots.Position = UDim2.new(0, 10, 1, -30)
 	dots.Font = Enum.Font.Gotham
 	dots.Text = "loading"
-	dots.TextSize = 12
+	dots.TextSize = 11
 	dots.TextColor3 = TH.pinkHot
 	dots.Parent = card2
 	task.spawn(function()
@@ -171,7 +171,7 @@ do
 	task.spawn(function()
 		local t0 = os.clock()
 		while not env.__sugReady and os.clock() - t0 < 10 do task.wait(0.1) end
-		if not env.__sugReady then splashMsg.Text = "sugaries had trouble loading â™¡" return end
+		if not env.__sugReady then splashMsg.Text = "sugaries had trouble loading ♡" return end
 		task.wait(0.5)
 		for i = 0, 1, 0.08 do
 			dim.BackgroundTransparency = 0.15 + i * 0.85
@@ -1019,7 +1019,7 @@ local function saveConfig()
 		if makefolder and (isfolder == nil or not isfolder("sugaries_assets")) then pcall(makefolder, "sugaries_assets") end
 		writefile(CFG_PATH, enc)
 	end)
-	vnote(w and "config saved â™¡" or "save failed")
+	vnote(w and "config saved ♡" or "save failed")
 end
 local LOADERS = {} -- widgets register here to refresh their visuals on load
 local function loadConfig()
@@ -1050,7 +1050,7 @@ local function loadConfig()
 	if data.flSmooth then FL.smooth = data.flSmooth end
 	if data.flGun then FL.gun = data.flGun end
 	for _, f in ipairs(LOADERS) do pcall(f) end
-	vnote("config loaded â™¡")
+	vnote("config loaded ♡")
 end
 
 --==================================================
@@ -1143,7 +1143,7 @@ local function drawRuffle(parent, y, h)
 	bar.ClipsDescendants = true
 	bar.ZIndex = 3
 	bar.Parent = parent
-	local W = 560
+	local W = 420
 	-- vertical plaid bands
 	local x = 0
 	local cols = {TH.pink, TH.cream, TH.brown, TH.cream}
@@ -1180,7 +1180,7 @@ local function drawRuffle(parent, y, h)
 end
 
 -- main window
-local WIN_W, WIN_H = 560, 390
+local WIN_W, WIN_H = 420, 300
 local SEE = 0.12 -- slight see-through
 local win = Instance.new("Frame")
 win.Size = UDim2.new(0, WIN_W, 0, WIN_H)
@@ -1221,7 +1221,7 @@ flowGrads[#flowGrads + 1] = {g = winGrad, rot = 115}
 
 -- moving sheen streak that sweeps across the panel (like the gothic flow)
 local sheen = Instance.new("Frame")
-sheen.Size = UDim2.new(0, 150, 2, 0)
+sheen.Size = UDim2.new(0, 100, 2, 0)
 sheen.Position = UDim2.new(0, -200, -0.5, 0)
 sheen.BackgroundColor3 = Color3.fromRGB(255, 252, 250)
 sheen.BackgroundTransparency = 0.78
@@ -1296,7 +1296,7 @@ local function makeEar(mir)
 	-- outer blob: two overlapping rounded frames make a bean/teardrop shape
 	local e = Instance.new("Frame")
 	e.AnchorPoint = Vector2.new(0.5, 1)
-	e.Size = UDim2.new(0, 34, 0, 62)
+	e.Size = UDim2.new(0, 26, 0, 48)
 	e.BackgroundTransparency = 1
 	e.ZIndex = 1
 	e.Parent = gui
@@ -1304,7 +1304,7 @@ local function makeEar(mir)
 	local top = Instance.new("Frame")
 	top.AnchorPoint = Vector2.new(0.5, 0)
 	top.Position = UDim2.new(0.5, mir * 2, 0, 0)
-	top.Size = UDim2.new(0, 32, 0, 40)
+	top.Size = UDim2.new(0, 24, 0, 30)
 	top.BackgroundColor3 = EAR_BROWN
 	top.BorderSizePixel = 0
 	top.ZIndex = 1
@@ -1315,7 +1315,7 @@ local function makeEar(mir)
 	local base = Instance.new("Frame")
 	base.AnchorPoint = Vector2.new(0.5, 1)
 	base.Position = UDim2.new(0.5, -mir * 3, 1, 0)
-	base.Size = UDim2.new(0, 24, 0, 40)
+	base.Size = UDim2.new(0, 18, 0, 30)
 	base.BackgroundColor3 = EAR_BROWN
 	base.BorderSizePixel = 0
 	base.ZIndex = 1
@@ -1326,7 +1326,7 @@ local function makeEar(mir)
 	local inner = Instance.new("Frame")
 	inner.AnchorPoint = Vector2.new(0.5, 0.5)
 	inner.Position = UDim2.new(0.5, 0, 0.5, 2)
-	inner.Size = UDim2.new(0, 15, 0, 40)
+	inner.Size = UDim2.new(0, 11, 0, 30)
 	inner.BackgroundColor3 = EAR_INNER
 	inner.BorderSizePixel = 0
 	inner.Rotation = mir * 6
@@ -1368,7 +1368,7 @@ task.defer(syncHalo)
 
 -- header
 local header = Instance.new("Frame")
-header.Size = UDim2.new(1, 0, 0, 56)
+header.Size = UDim2.new(1, 0, 0, 44)
 header.BackgroundColor3 = TH.header
 header.BackgroundTransparency = SEE
 header.BorderSizePixel = 0
@@ -1386,26 +1386,26 @@ hcover.ZIndex = 3
 hcover.Parent = header
 
 -- drawn wings beside the title
-local wingBox = drawWings(header, 46, 24, TH.brown, 4)
+local wingBox = drawWings(header, 36, 18, TH.brown, 3)
 wingBox.Position = UDim2.new(0, 14, 0.5, -12)
 
 local title = Instance.new("TextLabel")
 title.BackgroundTransparency = 1
-title.Size = UDim2.new(0, 220, 1, 0)
+title.Size = UDim2.new(0, 180, 1, 0)
 title.Position = UDim2.new(0, 70, 0, 0)
 title.Font = FONT
 title.Text = "sugaries"
-title.TextSize = 26
+title.TextSize = 20
 title.TextXAlignment = Enum.TextXAlignment.Left
 title.TextColor3 = TH.brownD
 title.ZIndex = 4
 title.Parent = header
 local sub = Instance.new("TextLabel")
 sub.BackgroundTransparency = 1
-sub.Size = UDim2.new(0, 220, 0, 16)
+sub.Size = UDim2.new(0, 180, 0, 14)
 sub.Position = UDim2.new(0, 72, 1, -20)
 sub.Font = Enum.Font.Gotham
-sub.Text = "da hood  â™¡"
+sub.Text = "da hood  ♡"
 sub.TextSize = 11
 sub.TextXAlignment = Enum.TextXAlignment.Left
 sub.TextColor3 = TH.pinkHot
@@ -1414,7 +1414,7 @@ sub.Parent = header
 
 -- online status pill
 local statusPill = Instance.new("Frame")
-statusPill.Size = UDim2.new(0, 72, 0, 20)
+statusPill.Size = UDim2.new(0, 64, 0, 18)
 statusPill.Position = UDim2.new(1, -176, 0.5, -10)
 statusPill.BackgroundColor3 = Color3.fromRGB(236, 212, 206)
 statusPill.BackgroundTransparency = 0.15
@@ -1441,7 +1441,7 @@ statusTxt.Parent = statusPill
 
 local function headerBtn(txt, xoff, col)
 	local b = Instance.new("TextButton")
-	b.Size = UDim2.new(0, 26, 0, 26)
+	b.Size = UDim2.new(0, 22, 0, 22)
 	b.Position = UDim2.new(1, xoff, 0.5, -13)
 	b.BackgroundColor3 = col
 	b.Text = txt
@@ -1459,7 +1459,7 @@ local minBtn = headerBtn("â€”", -70, TH.brown)
 -- whimsical twinkles that drift + sparkle across the window
 local whimsy = {}
 do
-	local glyphs = {"â™¡", "â˜…"}
+	local glyphs = {"♡", "★"}
 	for i = 1, 11 do
 		local sp = Instance.new("TextLabel")
 		sp.BackgroundTransparency = 1
@@ -1480,7 +1480,7 @@ drawRuffle(win, 56, 22)
 
 -- tab bar
 local tabbar = Instance.new("Frame")
-tabbar.Size = UDim2.new(0, 120, 1, -96)
+tabbar.Size = UDim2.new(0, 100, 1, -80)
 tabbar.Position = UDim2.new(0, 10, 0, 86)
 tabbar.BackgroundColor3 = TH.panel
 tabbar.BackgroundTransparency = SEE
@@ -1496,7 +1496,7 @@ tabList.Parent = tabbar
 do local u = Instance.new("UIPadding") u.PaddingTop = UDim.new(0,8) u.Parent = tabbar end
 
 local pageHolder = Instance.new("Frame")
-pageHolder.Size = UDim2.new(1, -150, 1, -104)
+pageHolder.Size = UDim2.new(1, -120, 1, -90)
 pageHolder.Position = UDim2.new(0, 140, 0, 86)
 pageHolder.BackgroundColor3 = TH.panel
 pageHolder.BackgroundTransparency = SEE
@@ -1521,7 +1521,7 @@ local function selectTab(name)
 end
 local function addTab(name)
 	local b = Instance.new("TextButton")
-	b.Size = UDim2.new(1, -12, 0, 32)
+	b.Size = UDim2.new(1, -10, 0, 28)
 	b.BackgroundColor3 = TH.card
 	b.BackgroundTransparency = 0.55
 	b.Text = name
@@ -1568,7 +1568,7 @@ local function label(page, txt, big)
 end
 local function card(page, h)
 	local c = Instance.new("Frame")
-	c.Size = UDim2.new(1, 0, 0, h or 38)
+	c.Size = UDim2.new(1, 0, 0, h or 32)
 	c.BackgroundColor3 = TH.card
 	c.BackgroundTransparency = 0.08
 	c.BorderSizePixel = 0
@@ -1622,14 +1622,14 @@ local function toggle(page, txt, default, cb)
 	t.TextColor3 = TH.text
 	t.Parent = c
 	local knobBg = Instance.new("Frame")
-	knobBg.Size = UDim2.new(0, 42, 0, 22)
+	knobBg.Size = UDim2.new(0, 36, 0, 18)
 	knobBg.Position = UDim2.new(1, -52, 0.5, -11)
 	knobBg.BackgroundColor3 = default and TH.on or TH.off
 	knobBg.BorderSizePixel = 0
 	knobBg.Parent = c
 	corner(knobBg, 11)
 	local knob = Instance.new("Frame")
-	knob.Size = UDim2.new(0, 18, 0, 18)
+	knob.Size = UDim2.new(0, 14, 0, 14)
 	knob.Position = default and UDim2.new(1, -20, 0.5, -9) or UDim2.new(0, 2, 0.5, -9)
 	knob.BackgroundColor3 = TH.white
 	knob.BorderSizePixel = 0
@@ -1672,7 +1672,7 @@ local function slider(page, txt, minv, maxv, default, cb)
 	val.TextColor3 = TH.pinkHot
 	val.Parent = c
 	local track = Instance.new("Frame")
-	track.Size = UDim2.new(1, -24, 0, 6)
+	track.Size = UDim2.new(1, -20, 0, 5)
 	track.Position = UDim2.new(0, 12, 1, -16)
 	track.BackgroundColor3 = TH.off
 	track.BorderSizePixel = 0
@@ -1686,7 +1686,7 @@ local function slider(page, txt, minv, maxv, default, cb)
 	corner(fill, 3)
 	local heart = Instance.new("TextLabel")
 	heart.BackgroundTransparency = 1
-	heart.Text = "â™¡"
+	heart.Text = "♡"
 	heart.Font = Enum.Font.GothamBold
 	heart.TextSize = 16
 	heart.TextColor3 = TH.pinkHot
@@ -1978,10 +1978,10 @@ do
 	m.Position = UDim2.new(0.5, 0, 0.5, 0)
 	m.BackgroundTransparency = 1
 	m.Parent = mascotHolder
-	label(homePage, "welcome to sugaries â™¡", true)
+	label(homePage, "welcome to sugaries ♡", true)
 	label(homePage, "a soft da hood panel â€” silent aim, clipbot, char, skins, cam lock, fog & realistic lighting, in pink & cocoa.")
-	label(homePage, "toggle the menu with Right Shift. on mobile, tap the â™¡ dash button.")
-	label(homePage, "made with love â™¡")
+	label(homePage, "toggle the menu with Right Shift. on mobile, tap the ♡ dash button.")
+	label(homePage, "made with love ♡")
 end
 
 do
@@ -1999,7 +1999,7 @@ do
 	label(dahoodPage, "Auto Gun", true)
 	toggle(dahoodPage, "Auto Gun (auto-fire held weapon)", false, function(v) autoGun.on = v end)
 	slider(dahoodPage, "Fire Delay (ms)", 20, 500, 120, function(v) autoGun.delay = v/1000 end)
-	label(dahoodPage, "Cam lock is in the Lock tab â™¡")
+	label(dahoodPage, "Cam lock is in the Lock tab ♡")
 end
 
 do
@@ -2010,7 +2010,7 @@ do
 		for _, p in ipairs(fogPresets) do if p.name == v then applyFog(p.c) break end end
 	end)
 	label(visualPage, "Realistic Lighting", true)
-	toggle(visualPage, "Realistic Lighting â™¡", false, function(v) pcall(Q.realistic, v) end)
+	toggle(visualPage, "Realistic Lighting ♡", false, function(v) pcall(Q.realistic, v) end)
 	toggle(visualPage, "GFX (bloom, rays, depth)", false, function(v) pcall(Q.gfx, v) end)
 	slider(visualPage, "Bloom", 0, 20, 0, function(v) pcall(Q.bloom, v/10) end)
 	slider(visualPage, "Sun Rays", 0, 20, 0, function(v) pcall(Q.rays, v/100) end)
@@ -2110,8 +2110,8 @@ do
 	label(settingsPage, "Config", true)
 	button(settingsPage, "Save Config", function() saveConfig() end)
 	button(settingsPage, "Load Config", function() loadConfig() end)
-	label(settingsPage, "Right Shift toggles the menu. Mobile: use the â™¡ dash.")
-	label(settingsPage, "sugaries â™¡ da hood")
+	label(settingsPage, "Right Shift toggles the menu. Mobile: use the ♡ dash.")
+	label(settingsPage, "sugaries ♡ da hood")
 end
 
 -- DEVS
@@ -2160,11 +2160,11 @@ do
 		corner(btn, 8)
 		btn.MouseButton1Click:Connect(function()
 			local url = "https://www.roblox.com/users/profile?username=" .. handle
-			if setclipboard then pcall(setclipboard, url) vnote("profile link copied â™¡") else vnote(url) end
+			if setclipboard then pcall(setclipboard, url) vnote("profile link copied ♡") else vnote(url) end
 		end)
 	end
 	devCard("chrissy", "Yslholdsmylife")
-	label(devPage, "made with love â™¡")
+	label(devPage, "made with love ♡")
 end
 
 selectTab("Home")
@@ -2176,7 +2176,7 @@ local dash = Instance.new("TextButton")
 dash.Size = UDim2.new(0, 54, 0, 54)
 dash.Position = UDim2.new(0, 16, 0.5, -27)
 dash.BackgroundColor3 = TH.pink
-dash.Text = "â™¡"
+dash.Text = "♡"
 dash.Font = Enum.Font.GothamBold
 dash.TextSize = 26
 dash.TextColor3 = TH.white
@@ -2297,7 +2297,7 @@ closeBtn.MouseButton1Click:Connect(function() win.Visible = false end)
 local minimized = false
 minBtn.MouseButton1Click:Connect(function()
 	minimized = not minimized
-	TweenService:Create(win, TweenInfo.new(0.2), {Size = minimized and UDim2.new(0, WIN_W, 0, 56) or UDim2.new(0, WIN_W, 0, WIN_H)}):Play()
+	TweenService:Create(win, TweenInfo.new(0.2), {Size = minimized and UDim2.new(0, WIN_W, 0, 44) or UDim2.new(0, WIN_W, 0, WIN_H)}):Play()
 end)
 UserInputService.InputBegan:Connect(function(i, gpe)
 	if gpe then return end
@@ -2320,14 +2320,14 @@ RunService.RenderStepped:Connect(function(dt)
 			e.g.Offset = Vector2.new(math.sin(flowT * 0.5 + ph) * 0.28, math.cos(flowT * 0.4 + ph) * 0.12)
 		end
 		-- sheen streak sweep (gothic-neko style flow)
-		local sweep = (flowT * 85) % (WIN_W + 420) - 220
+		local sweep = (flowT * 85) % (WIN_W + 300) - 150
 		sheen.Position = UDim2.new(0, sweep, -0.5, 0)
 		-- status dot pulse
 		local pulse = (math.sin(flowT * 3) + 1) / 2
 		statusDot.BackgroundColor3 = Color3.fromRGB(110 + pulse*30, 200, 140)
 		-- whimsy drift + twinkle
 		for _, w in ipairs(whimsy) do
-			local yy = (w.y0 - flowT * w.sp) % 300 + 86
+			local yy = (w.y0 - flowT * w.sp) % 220 + 60
 			w.o.Position = UDim2.new(0, w.x + math.sin(flowT * 0.8 + w.ph) * 14, 0, yy)
 			w.o.TextTransparency = 0.45 + 0.4 * ((math.sin(flowT * 2 + w.ph) + 1) / 2)
 			w.o.Rotation = math.sin(flowT + w.ph) * 20
@@ -2389,8 +2389,8 @@ end
 
 pcall(function()
 	game:GetService("StarterGui"):SetCore("SendNotification", {
-		Title = "sugaries â™¡",
-		Text = "loaded â€” right shift / â™¡ dash to open",
+		Title = "sugaries ♡",
+		Text = "loaded â€” right shift / ♡ dash to open",
 		Duration = 4,
 	})
 end)

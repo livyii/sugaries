@@ -267,16 +267,18 @@ local bodyPartsList = {
 	"LeftUpperLeg", "RightUpperLeg", "LeftFoot", "RightFoot", "Closest Part"
 }
 
-local fovCircle
+local fovCircle = nil
 pcall(function()
-	fovCircle = Drawing.new("Circle")
-	fovCircle.Thickness = 1.5
-	fovCircle.NumSides = 64
-	fovCircle.Radius = cfg.silentAimFOV
-	fovCircle.Color = cfg.silentAimFOVColor
-	fovCircle.Filled = cfg.silentAimFOVFilled
-	fovCircle.Visible = false
-	fovCircle.Transparency = 1 - cfg.silentAimFOVOpacity
+	if typeof(Drawing) == "table" and typeof(Drawing.new) == "function" then
+		fovCircle = Drawing.new("Circle")
+		fovCircle.Thickness = 1.5
+		fovCircle.NumSides = 64
+		fovCircle.Radius = cfg.silentAimFOV
+		fovCircle.Color = cfg.silentAimFOVColor
+		fovCircle.Filled = cfg.silentAimFOVFilled
+		fovCircle.Visible = false
+		fovCircle.Transparency = 1 - cfg.silentAimFOVOpacity
+	end
 end)
 
 local silentAimCachedPart = nil
@@ -395,30 +397,50 @@ local function getClosestPlayerToCursor()
 	return closest
 end
 
+-- more compatible silent aim hook (tries hookmetamethod first, then falls back)
 pcall(function()
-	local _grm = getrawmetatable(game)
-	local _oldIndex = _grm.__index
-	setreadonly(_grm, false)
-	local hook = function(self, key)
+	local function silentHook(self, key)
 		if not checkcaller() and self == mouse and cfg.silentAim and not isHoldingRevolver() then
 			if (key == "Hit" or key == "Target" or key == "UnitRay") and silentAimCachedPart then
 				if math.random(1, 100) <= cfg.silentAimHitChance then
 					local origin = cam.CFrame.Position
+					local vel = silentAimCachedPart.AssemblyLinearVelocity
 					local hitPos = silentAimCachedPart.Position + Vector3.new(
-						silentAimCachedPart.AssemblyLinearVelocity.X * cfg.silentAimPredX,
-						silentAimCachedPart.AssemblyLinearVelocity.Y * cfg.silentAimPredY,
-						silentAimCachedPart.AssemblyLinearVelocity.Z * cfg.silentAimPredX
+						vel.X * cfg.silentAimPredX,
+						vel.Y * cfg.silentAimPredY,
+						vel.Z * cfg.silentAimPredX
 					)
-					if key == "UnitRay" then return Ray.new(origin, (hitPos - origin).Unit)
-					elseif key == "Hit" then return CFrame.new(hitPos)
-					elseif key == "Target" then return silentAimCachedPart end
+					if key == "UnitRay" then
+						return Ray.new(origin, (hitPos - origin).Unit)
+					elseif key == "Hit" then
+						return CFrame.new(hitPos)
+					elseif key == "Target" then
+						return silentAimCachedPart
+					end
 				end
 			end
 		end
-		return _oldIndex(self, key)
 	end
-	_grm.__index = newcclosure and newcclosure(hook) or hook
-	setreadonly(_grm, true)
+
+	if typeof(hookmetamethod) == "function" then
+		local old
+		old = hookmetamethod(game, "__index", function(self, key)
+			local r = silentHook(self, key)
+			if r ~= nil then return r end
+			return old(self, key)
+		end)
+	else
+		local _grm = getrawmetatable(game)
+		local _oldIndex = _grm.__index
+		setreadonly(_grm, false)
+		local hook = function(self, key)
+			local r = silentHook(self, key)
+			if r ~= nil then return r end
+			return _oldIndex(self, key)
+		end
+		_grm.__index = newcclosure and newcclosure(hook) or hook
+		setreadonly(_grm, true)
+	end
 end)
 
 --==================================================
@@ -1507,7 +1529,7 @@ local function headerBtn(txt, xoff, col)
 	return b
 end
 local closeBtn = headerBtn("âœ•", -36, TH.pinkHot)
-local minBtn = headerBtn("â€”", -70, TH.brown)
+local minBtn = headerBtn("—", -70, TH.brown)
 
 -- whimsical twinkles that drift + sparkle across the window
 local whimsy = {}
@@ -1533,8 +1555,8 @@ drawRuffle(win, 56, 22)
 
 -- tab bar
 local tabbar = Instance.new("Frame")
-tabbar.Size = UDim2.new(0, 100, 1, -80)
-tabbar.Position = UDim2.new(0, 10, 0, 86)
+tabbar.Size = UDim2.new(0, 100, 1, -68)
+tabbar.Position = UDim2.new(0, 10, 0, 56)
 tabbar.BackgroundColor3 = TH.panel
 tabbar.BackgroundTransparency = SEE
 tabbar.BorderSizePixel = 0
@@ -1549,8 +1571,8 @@ tabList.Parent = tabbar
 do local u = Instance.new("UIPadding") u.PaddingTop = UDim.new(0,8) u.Parent = tabbar end
 
 local pageHolder = Instance.new("Frame")
-pageHolder.Size = UDim2.new(1, -120, 1, -90)
-pageHolder.Position = UDim2.new(0, 140, 0, 86)
+pageHolder.Size = UDim2.new(1, -130, 1, -68)
+pageHolder.Position = UDim2.new(0, 118, 0, 56)
 pageHolder.BackgroundColor3 = TH.panel
 pageHolder.BackgroundTransparency = SEE
 pageHolder.BorderSizePixel = 0
@@ -2032,7 +2054,7 @@ do
 	m.BackgroundTransparency = 1
 	m.Parent = mascotHolder
 	label(homePage, "welcome to sugaries ♡", true)
-	label(homePage, "a soft da hood panel â€” silent aim, clipbot, char, skins, cam lock, fog & realistic lighting, in pink & cocoa.")
+	label(homePage, "a soft da hood panel — silent aim, clipbot, char, skins, cam lock, fog & realistic lighting, in pink & cocoa.")
 	label(homePage, "toggle the menu with Right Shift. on mobile, tap the ♡ dash button.")
 	label(homePage, "made with love ♡")
 end
@@ -2327,23 +2349,54 @@ dash.MouseButton1Click:Connect(function()
 end)
 
 --==================================================
--- DRAG
+-- DRAG  (whole window, smooth + clamped)
 --==================================================
 local dragging, dragStart, startPos = false, nil, nil
-header.InputBegan:Connect(function(i)
+
+local function startDrag(i)
 	if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
-		dragging = true dragStart = i.Position startPos = win.Position
+		dragging = true
+		dragStart = i.Position
+		startPos = win.Position
+	end
+end
+
+-- drag from header (main)
+header.InputBegan:Connect(startDrag)
+-- also allow dragging from the top 44px of the window itself
+win.InputBegan:Connect(function(i)
+	if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+		local relY = i.Position.Y - win.AbsolutePosition.Y
+		if relY <= 50 then
+			startDrag(i)
+		end
 	end
 end)
+
 UserInputService.InputChanged:Connect(function(i)
-	if dragging and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
-		local d = i.Position - dragStart
-		win.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
-		syncHalo()
-	end
+	if not dragging then return end
+	if i.UserInputType ~= Enum.UserInputType.MouseMovement and i.UserInputType ~= Enum.UserInputType.Touch then return end
+	local d = i.Position - dragStart
+	local newX = startPos.X.Offset + d.X
+	local newY = startPos.Y.Offset + d.Y
+
+	-- keep most of the window on screen
+	local vs = cam.ViewportSize
+	local minX = -WIN_W + 80
+	local maxX = vs.X - 80
+	local minY = 0
+	local maxY = vs.Y - 40
+	newX = math.clamp(newX, minX, maxX)
+	newY = math.clamp(newY, minY, maxY)
+
+	win.Position = UDim2.new(0, newX, 0, newY)
+	pcall(syncHalo)
 end)
+
 UserInputService.InputEnded:Connect(function(i)
-	if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then dragging = false end
+	if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+		dragging = false
+	end
 end)
 
 closeBtn.MouseButton1Click:Connect(function() win.Visible = false end)
@@ -2398,13 +2451,19 @@ RunService.RenderStepped:Connect(function(dt)
 	if unloaded then return end
 	local mp = aimPoint()
 	if fovCircle then
-		fovCircle.Position = mp
-		fovCircle.Radius = cfg.silentAimFOV
-		fovCircle.Color = cfg.silentAimFOVColor
-		fovCircle.Transparency = 1 - cfg.silentAimFOVOpacity
-		fovCircle.Visible = cfg.silentAim and cfg.silentAimFOVShow and not isHoldingRevolver()
+		pcall(function()
+			fovCircle.Position = mp
+			fovCircle.Radius = cfg.silentAimFOV
+			fovCircle.Color = cfg.silentAimFOVColor
+			fovCircle.Transparency = 1 - cfg.silentAimFOVOpacity
+			fovCircle.Visible = cfg.silentAim and cfg.silentAimFOVShow and not isHoldingRevolver()
+		end)
 	end
-	silentAimCachedPart = cfg.silentAim and getClosestPlayerToCursor() or nil
+	if cfg.silentAim then
+		silentAimCachedPart = getClosestPlayerToCursor()
+	else
+		silentAimCachedPart = nil
+	end
 	if env.SugariesRainbow then
 		rainbowT = rainbowT + dt
 		title.TextColor3 = Color3.fromHSV((rainbowT * 0.1) % 1, 0.4, 0.95)

@@ -100,86 +100,139 @@ do
 	local dim = Instance.new("Frame")
 	dim.Size = UDim2.new(1, 0, 1, 0)
 	dim.BackgroundColor3 = Color3.fromRGB(246, 229, 226)
-	dim.BackgroundTransparency = 0.15
+	dim.BackgroundTransparency = 0.12
 	dim.BorderSizePixel = 0
 	dim.Parent = splashGui
 	local uig = Instance.new("UIGradient")
 	uig.Color = ColorSequence.new(Color3.fromRGB(248, 224, 224), Color3.fromRGB(214, 180, 156))
-	uig.Rotation = 120
+	uig.Rotation = 125
 	uig.Parent = dim
+
 	local card2 = Instance.new("Frame")
-	card2.Size = UDim2.new(0, 200, 0, 180)
+	card2.Size = UDim2.new(0, 210, 0, 200)
 	card2.AnchorPoint = Vector2.new(0.5, 0.5)
 	card2.Position = UDim2.new(0.5, 0, 0.5, 0)
 	card2.BackgroundColor3 = TH.card
-	card2.BackgroundTransparency = 0.1
+	card2.BackgroundTransparency = 0.05
 	card2.BorderSizePixel = 0
 	card2.Parent = dim
-	do local u = Instance.new("UICorner") u.CornerRadius = UDim.new(0, 18) u.Parent = card2 end
-	do local s = Instance.new("UIStroke") s.Color = TH.pinkHot s.Thickness = 2 s.Parent = card2 end
+	do local u = Instance.new("UICorner") u.CornerRadius = UDim.new(0, 20) u.Parent = card2 end
+	do local s = Instance.new("UIStroke") s.Color = TH.pinkHot s.Thickness = 2.2 s.Parent = card2 end
+
 	local bun = Instance.new("ImageLabel")
-	bun.Size = UDim2.new(0, 110, 0, 100)
+	bun.Size = UDim2.new(0, 108, 0, 98)
 	bun.AnchorPoint = Vector2.new(0.5, 0)
-	bun.Position = UDim2.new(0.5, 0, 0, 16)
+	bun.Position = UDim2.new(0.5, 0, 0, 14)
 	bun.BackgroundTransparency = 1
 	bun.ScaleType = Enum.ScaleType.Fit
 	bun.Parent = card2
 	if MASCOT_ID then bun.Image = MASCOT_ID else bun.Image = "rbxthumb://type=Asset&id=83010623940081&w=150&h=150" end
-	-- if no image loads, show a big heart so the splash is never blank
+
 	local heartFallback = Instance.new("TextLabel")
 	heartFallback.BackgroundTransparency = 1
-	heartFallback.Size = UDim2.new(0, 110, 0, 100)
+	heartFallback.Size = UDim2.new(0, 108, 0, 98)
 	heartFallback.AnchorPoint = Vector2.new(0.5, 0)
-	heartFallback.Position = UDim2.new(0.5, 0, 0, 16)
+	heartFallback.Position = UDim2.new(0.5, 0, 0, 14)
 	heartFallback.Font = Enum.Font.GothamBold
 	heartFallback.Text = "♡"
-	heartFallback.TextSize = 70
+	heartFallback.TextSize = 68
 	heartFallback.TextColor3 = TH.pinkHot
 	heartFallback.Visible = false
 	heartFallback.Parent = card2
 	task.spawn(function()
-		task.wait(1.6)
+		task.wait(1.8)
 		if not bun.IsLoaded then bun.Visible = false heartFallback.Visible = true end
 	end)
-	splashMsg = Instance.new("TextLabel")
-	splashMsg.BackgroundTransparency = 1
-	splashMsg.Size = UDim2.new(1, -20, 0, 26)
-	splashMsg.Position = UDim2.new(0, 10, 1, -58)
-	splashMsg.Font = Enum.Font.GothamBold
-	splashMsg.Text = "starting sugaries ♡"
-	splashMsg.TextSize = 15
-	splashMsg.TextColor3 = TH.brownD
-	splashMsg.Parent = card2
-	local dots = Instance.new("TextLabel")
-	dots.BackgroundTransparency = 1
-	dots.Size = UDim2.new(1, -20, 0, 18)
-	dots.Position = UDim2.new(0, 10, 1, -30)
-	dots.Font = Enum.Font.Gotham
-	dots.Text = "loading"
-	dots.TextSize = 11
-	dots.TextColor3 = TH.pinkHot
-	dots.Parent = card2
+
+	-- soft pulse on the bunny
 	task.spawn(function()
-		local n = 0
-		while splashGui.Parent and not env.__sugReady do
-			n = (n % 3) + 1
-			dots.Text = "loading" .. string.rep(".", n)
-			task.wait(0.35)
+		local t = 0
+		while splashGui and splashGui.Parent do
+			t = t + 0.03
+			local s = 1 + math.sin(t * 2.2) * 0.035
+			bun.Size = UDim2.new(0, 108 * s, 0, 98 * s)
+			task.wait(0.03)
 		end
 	end)
-	-- fade + remove once the main UI is ready
+
+	splashMsg = Instance.new("TextLabel")
+	splashMsg.BackgroundTransparency = 1
+	splashMsg.Size = UDim2.new(1, -24, 0, 22)
+	splashMsg.Position = UDim2.new(0, 12, 1, -62)
+	splashMsg.Font = Enum.Font.GothamBold
+	splashMsg.Text = "sugaries ♡"
+	splashMsg.TextSize = 16
+	splashMsg.TextColor3 = TH.brownD
+	splashMsg.Parent = card2
+
+	local status = Instance.new("TextLabel")
+	status.BackgroundTransparency = 1
+	status.Size = UDim2.new(1, -24, 0, 16)
+	status.Position = UDim2.new(0, 12, 1, -40)
+	status.Font = Enum.Font.Gotham
+	status.Text = "warming up..."
+	status.TextSize = 12
+	status.TextColor3 = TH.pinkHot
+	status.Parent = card2
+
+	-- progress bar track
+	local track = Instance.new("Frame")
+	track.Size = UDim2.new(0.78, 0, 0, 6)
+	track.AnchorPoint = Vector2.new(0.5, 0)
+	track.Position = UDim2.new(0.5, 0, 1, -22)
+	track.BackgroundColor3 = Color3.fromRGB(220, 190, 180)
+	track.BorderSizePixel = 0
+	track.Parent = card2
+	do local u = Instance.new("UICorner") u.CornerRadius = UDim.new(1, 0) u.Parent = track end
+
+	local fill = Instance.new("Frame")
+	fill.Size = UDim2.new(0, 0, 1, 0)
+	fill.BackgroundColor3 = TH.pinkHot
+	fill.BorderSizePixel = 0
+	fill.Parent = track
+	do local u = Instance.new("UICorner") u.CornerRadius = UDim.new(1, 0) u.Parent = fill end
+
+	local msgs = {
+		"warming up...",
+		"loading modules...",
+		"almost ready...",
+		"finishing touches...",
+		"welcome ♡"
+	}
+
+	-- force exactly ~5 seconds of loading, then fade
 	task.spawn(function()
-		local t0 = os.clock()
-		while not env.__sugReady and os.clock() - t0 < 10 do task.wait(0.1) end
-		if not env.__sugReady then splashMsg.Text = "sugaries had trouble loading ♡" return end
-		task.wait(0.5)
-		for i = 0, 1, 0.08 do
-			dim.BackgroundTransparency = 0.15 + i * 0.85
-			card2.BackgroundTransparency = 0.1 + i * 0.9
+		local duration = 5.0
+		local start = os.clock()
+		local i = 1
+		while splashGui and splashGui.Parent do
+			local elapsed = os.clock() - start
+			local alpha = math.clamp(elapsed / duration, 0, 1)
+			fill.Size = UDim2.new(alpha, 0, 1, 0)
+
+			local idx = math.min(#msgs, math.floor(alpha * (#msgs - 0.01)) + 1)
+			status.Text = msgs[idx]
+
+			if elapsed >= duration then break end
+			task.wait(0.04)
+		end
+
+		-- final state
+		status.Text = "welcome ♡"
+		fill.Size = UDim2.new(1, 0, 1, 0)
+		task.wait(0.35)
+
+		-- smooth fade out
+		for i = 0, 1, 0.06 do
+			dim.BackgroundTransparency = 0.12 + i * 0.88
+			card2.BackgroundTransparency = 0.05 + i * 0.95
 			bun.ImageTransparency = i
+			heartFallback.TextTransparency = i
 			splashMsg.TextTransparency = i
-			dots.TextTransparency = i
-			task.wait(0.03)
+			status.TextTransparency = i
+			track.BackgroundTransparency = i
+			fill.BackgroundTransparency = i
+			task.wait(0.025)
 		end
 		pcall(function() splashGui:Destroy() end)
 	end)
@@ -2390,7 +2443,7 @@ end
 pcall(function()
 	game:GetService("StarterGui"):SetCore("SendNotification", {
 		Title = "sugaries ♡",
-		Text = "loaded â€” right shift / ♡ dash to open",
+		Text = "loaded — right shift / ♡ dash to open",
 		Duration = 4,
 	})
 end)
